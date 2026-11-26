@@ -1,0 +1,9 @@
+{
+  "extends": "@rain-man/typescript-config/library.json",
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}

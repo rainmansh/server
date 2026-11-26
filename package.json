@@ -1,0 +1,77 @@
+{
+  "name": "@rain-man/server",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rainmansh/server.git"
+  },
+  "type": "module",
+  "bin": {
+    "rainman": "./src/bin.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./plugins": {
+      "types": "./src/plugins/index.ts",
+      "default": "./src/plugins/index.ts"
+    },
+    "./stubs": {
+      "types": "./src/stubs.ts",
+      "default": "./src/stubs.ts"
+    },
+    "./paths": {
+      "types": "./src/studio/paths.ts",
+      "default": "./src/studio/paths.ts"
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-studio.mjs",
+    "test": "node --experimental-strip-types --test --test-concurrency=1 --test-force-exit src/init.test.ts src/plugin.test.ts src/studio-cli.test.ts src/studio/files.test.ts src/studio/paths.test.ts src/mount.test.ts src/push.test.ts src/catalog-source.test.ts src/catalog-hold.test.ts src/trust.test.ts src/typegen.test.ts src/manage.test.ts src/plugins/app-store-webhook.test.ts src/plugins/play-webhook.test.ts src/plugins/stripe.test.ts src/plugins/store-shapes.test.ts src/plugins/stores.test.ts",
+    "test:live": "node --experimental-strip-types --test --test-force-exit --test-timeout=240000 src/plugins/live-stores.test.ts"
+  },
+  "dependencies": {
+    "@rain-man/db": "0.1.0",
+    "@rain-man/schema": "0.1.0",
+    "@rain-man/placement": "0.1.0",
+    "better-auth": "^1.7.12",
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@rain-man/typescript-config": "0.1.0",
+    "@types/node": "26.6.5",
+    "typescript": "7.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./plugins": {
+        "types": "./dist/plugins/index.d.ts",
+        "default": "./dist/plugins/index.js"
+      },
+      "./stubs": {
+        "types": "./dist/stubs.d.ts",
+        "default": "./dist/stubs.js"
+      },
+      "./paths": {
+        "types": "./dist/studio/paths.d.ts",
+        "default": "./dist/studio/paths.js"
+      }
+    },
+    "bin": {
+      "rainman": "./dist/bin.js"
+    }
+  },
+  "files": [
+    "dist",
+    "studio"
+  ]
+}
